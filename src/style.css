@@ -1,0 +1,287 @@
+:root {
+  --ink: #f4e7cf;
+  --dim: #b9a78c;
+  --amber: #ffb96b;
+  --cyan: #8fe6ff;
+  --panel: rgba(24, 19, 14, 0.62);
+  --edge: rgba(255, 214, 150, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0f0d0a;
+  color: var(--ink);
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Segoe UI Mono', monospace;
+}
+
+#view {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  /* The scene is rendered at 480×270 and upscaled here: point sampling, no blur. */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Very light vignette — enough to frame the scene, not enough to muddy pixels. */
+#hud::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.hud__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud__row--bottom {
+  align-items: flex-end;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(3px);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.brand {
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.brand-en {
+  color: var(--dim);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+}
+
+.build {
+  color: var(--dim);
+  font-size: 9px;
+  border-left: 1px solid var(--edge);
+  padding-left: 8px;
+}
+
+.panel--mode {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border-color: rgba(255, 185, 107, 0.45);
+}
+
+.panel--mode[data-state='volume'] {
+  color: var(--cyan);
+  border-color: rgba(143, 230, 255, 0.5);
+}
+
+.panel--mode[data-state='to3d'],
+.panel--mode[data-state='to2d'] {
+  color: #fff;
+  animation: blink 0.7s steps(2, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.panel--stat {
+  gap: 14px;
+  color: var(--ink);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.panel--hint {
+  color: var(--dim);
+  justify-content: flex-end;
+}
+
+.help {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 48px));
+  background: rgba(18, 14, 10, 0.92);
+  border: 1px solid var(--edge);
+  padding: 18px 20px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.help[hidden] {
+  display: none;
+}
+
+.help h2 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--amber);
+}
+
+.help dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.help dt {
+  color: var(--cyan);
+}
+
+.help dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.help p {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.fatal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 40px;
+  background: #14100c;
+  color: #ffb0a0;
+  font-size: 12px;
+}
+
+.fatal pre {
+  max-width: 80ch;
+  white-space: pre-wrap;
+  color: var(--dim);
+}
+
+.panel--hp {
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.hp {
+  color: #6b5a4a;
+}
+
+.hp b {
+  color: #ff6b5a;
+  font-weight: 700;
+}
+
+.combo {
+  color: var(--cyan);
+  font-weight: 700;
+  min-width: 2ch;
+}
+
+.panel--stat {
+  gap: 14px;
+}
+
+.panel--stat [data-cleared='true'] {
+  color: #8ef0a8;
+}
+
+.dead {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  background: rgba(10, 6, 4, 0.55);
+}
+
+.dead[hidden] {
+  display: none;
+}
+
+.dead span {
+  font-size: 26px;
+  letter-spacing: 0.32em;
+  color: #ffd9c0;
+}
+
+.dead small {
+  color: var(--dim);
+  letter-spacing: 0.24em;
+}
+
+.damage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.damage.is-on {
+  animation: hurt 0.45s ease-out;
+}
+
+@keyframes hurt {
+  0% {
+    box-shadow: inset 0 0 140px 60px rgba(200, 30, 10, 0.75);
+  }
+  100% {
+    box-shadow: inset 0 0 120px 40px rgba(200, 40, 20, 0);
+  }
+}
+
+.weapon {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.weapon small {
+  color: var(--dim);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  margin-left: 6px;
+}

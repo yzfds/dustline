@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tsbuildinfo
+
+# Local screenshot scratch dir only — docs/screenshots/ is committed (README images).
+/screenshots/
